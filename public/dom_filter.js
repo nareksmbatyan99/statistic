@@ -7,21 +7,21 @@
  */
 
 (function() {
-    document.addEventListener('DOMContentLoaded', function() {
+    function initFilter() {
         const typeSelect = document.querySelector('select[name="type_val"]');
         if (!typeSelect) return;
 
         function filterFields() {
             const selectedValue = typeSelect.value;
             
-            // Get all input elements (excluding the select itself)
+            // Get all input elements
             const inputs = document.querySelectorAll('input');
             
             inputs.forEach(input => {
                 // Determine if we should show or hide based on whether the name contains the selected value
                 const shouldShow = input.name && input.name.includes(selectedValue);
                 
-                // Assuming the structure is <p>Поле X <input ... /></p> as per the provided HTML
+                // The structure on the page is <p>Поле X <input ... /></p>
                 const parentParagraph = input.closest('p');
                 if (parentParagraph) {
                     parentParagraph.style.display = shouldShow ? '' : 'none';
@@ -36,5 +36,11 @@
 
         // Run on change
         typeSelect.addEventListener('change', filterFields);
-    });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initFilter);
+    } else {
+        initFilter();
+    }
 })();
